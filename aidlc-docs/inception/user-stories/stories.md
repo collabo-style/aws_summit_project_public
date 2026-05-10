@@ -3,8 +3,7 @@
 
 **Version**: 1.2  
 **Date**: 2026-05-10  
-**Approach**: ユーザージャーニーベース / ハッカソン特化 / Given-When-Then  
-**対応**: 要件文書 5つのデモシナリオと1:1対応
+**Approach**: ユーザージャーニーベース / ハッカソン特化 / Given-When-Then
 
 ---
 
@@ -15,10 +14,10 @@
 | US-001 | Slackボタンで削除承認 | 対田仁 生（開発者） | シナリオ1: 削除承認 | Must Demo |
 | US-002 | Slackボタンでタグ追加 | 対田仁 生（開発者） | シナリオ2: タグ追加 | Must Demo |
 | US-003 | チーム投票による削除 | 開発志代（チームリーダー） | シナリオ3: 投票削除 | Must Demo |
-| US-004 | コスト急増のSlack通知 | 開発志代（チームリーダー） | シナリオ4: コスト通知 | 🔮 将来拡張 |
-| US-005 | 21:00 全リソース強制停止 | 対田仁 生・開発志代 | シナリオ5: 強制停止 | Must Demo |
+| US-005 | 21:00 全リソース強制停止 | 対田仁 生・開発志代 | シナリオ4: 強制停止 | Must Demo |
 
-> **MVP Must Demo ストーリー**: US-001 / US-002 / US-003 / US-005 の4本
+> **MVP Must Demo ストーリー**: US-001 / US-002 / US-003 / US-005 の4本  
+> （US-004 はコスト監視・予算アラート機能として設計したが、MVP スコープ外に変更。将来拡張として保留）
 
 ---
 
@@ -27,9 +26,9 @@
 **🎯 デモシナリオ対応**: シナリオ1 — 削除承認
 
 ```
-As a 開発者（対田仁 生）,
-I want to approve deletion of my AWS resource via a Slack button,
-So that I can clean up resources without logging into the AWS console.
+対象ユーザー: 開発者（対田仁 生）
+やりたいこと: リソースの消し忘れを自分では意識せず、おかんからの通知に答えるだけで後片付けを完結させたい
+その理由: 自分でリソース管理を気にしなくても定時前に必ず声をかけてもらえるから。Slackで完結するのでコンソールへのログインも不要
 ```
 
 ### 受け入れ基準
@@ -70,15 +69,15 @@ So that I can clean up resources without logging into the AWS console.
 **🎯 デモシナリオ対応**: シナリオ2 — タグ追加
 
 ```
-As a 開発者（対田仁 生）,
-I want to add an AutoCleanup=skip tag to my resource via a Slack button,
-So that I can keep using the resource without receiving repeated deletion notifications.
+対象ユーザー: 開発者（対田仁 生）
+やりたいこと: リソース作成後にSlackボタンでタグを追加したい
+その理由: 作成時にタグをつけ忘れても後から対応できるので、「常にルール通りに作らなければ」というプレッシャーなく自由にリソースを立てられるから
 ```
 
 ### 受け入れ基準
 
 **シナリオ A: タグ追加の実行**
-- **Given**: US-001 シナリオAの削除確認通知が届いており、まだ使用中のRDSインスタンスがある
+- **Given**: RDSインスタンスが起動しており、定時前の削除確認通知（「タグつけといて」ボタン付き）が届いている
 - **When**: 開発者が「タグつけといて」ボタンを押す
 - **Then**: `AutoCleanup=skip` タグがリソースに追加され、パブリックチャンネルに以下のメッセージが投稿される
   > 「わかった！タグつけといたで！次からはこのリソースには声かけへんからな〜」
@@ -103,9 +102,9 @@ So that I can keep using the resource without receiving repeated deletion notifi
 **🎯 デモシナリオ対応**: シナリオ3 — 投票削除
 
 ```
-As a チームリーダー（開発志代）,
-I want to initiate a team vote to delete an abandoned resource when the owner is unreachable,
-So that the team can clean up resources without waiting indefinitely for the owner to respond.
+対象ユーザー: チームリーダー（開発志代）
+やりたいこと: 持ち主が不在のリソースについて、チーム投票で削除可否を決められるようにしたい
+その理由: 「本人いないけどこれどうするの？」のまま誰も動けない状態を防ぎたいから。挙手で決めることで、リーダーが単独で判断を下す必要もなくなる
 ```
 
 ### 受け入れ基準
@@ -132,6 +131,11 @@ So that the team can clean up resources without waiting indefinitely for the own
 - **When**: バックアップ作成に失敗する
 - **Then**: 削除処理が中断される（リトライ・通知の詳細は Functional Design で定義）
 
+**シナリオ E: 削除後のバックアップ情報通知**
+- **Given**: シナリオBの削除・バックアップが完了した
+- **When**: バックアップ確認リマインドが実行される
+- **Then**: 所有者本人にバックアップの保存場所・保持期限が通知される（所有者が確認するまで日次で継続）
+
 ### INVEST チェック
 - [x] Independent: 投票機能は他フローと独立
 - [x] Negotiable: 投票数の閾値（5票）は設定変更可能
@@ -142,66 +146,14 @@ So that the team can clean up resources without waiting indefinitely for the own
 
 ---
 
-## US-004: コスト急増のSlack通知 🔮 将来拡張
-
-> **MVPスコープ外**: TOP10通知にCost Explorerのコスト配分タグ設定が前提となり実装コストが高いため、MVPには含めない。ビジネス意図の広がりを示す位置づけとして定義を残す。
-
-**🔮 将来拡張対応**: シナリオ4 — コスト増加通知
-
-```
-As a 開発者（対田仁 生）and チームリーダー（開発志代）,
-I want to receive a Slack notification when AWS costs spike unexpectedly,
-So that costs can be addressed quickly without anyone having to manually monitor the dashboard.
-```
-
-> **Note**: このサービスに「チームリーダー直接メンション」の設計はない。通知先は「個人」または「@developers」のみ。開発志代はパブリックチャンネルの @developers 通知を通じてコスト状況を把握する。
-
-### 受け入れ基準
-
-**シナリオ A: 通常のコスト増加通知**
-- **Given**: Cost Explorer APIがコスト分析を実行し、前日比50%以上の増加を検知した
-- **When**: 通知処理が実行される
-- **Then**: パブリックチャンネルで原因リソースの所有者に個人メンション付きで以下のメッセージが投稿される（コスト増加詳細・原因リソース情報を含む）
-  > 「@〇〇、ちょっとええか？昨日からAWSのコスト、じわじわ上がってきてんねんけど...心当たりあるリソースある？」
-
-**シナリオ B: 事件性のある高額増加の通知**
-- **Given**: 1日で$100以上のコスト増加が検知された
-- **When**: 通知処理が実行される
-- **Then**: パブリックチャンネルで所有者と `@developers` の両方にメンション付きで以下のメッセージが投稿される（コスト増加詳細・原因リソース情報を含む）
-  > 「@〇〇 @developers、これはちょっとお母さんも見てられへん...！今日だけで$100超えてんねんけど、誰かわかる？」
-
-**シナリオ C: 月間予算アラート（段階的エスカレーション）**
-- **Given**: 月間予算の80% / 90% / 100% のいずれかに到達した
-- **When**: Cost Explorer APIが各閾値を検知する
-- **Then**: パブリックチャンネルに以下の段階別メッセージが投稿される
-
-  **80% 到達時** — 当月コスト上位10名に個人メンション付き
-  > 「今月のAWSコスト、もう80%いってしまいましたよ〜！特にお世話になっとる方々：@〇〇 @〇〇 ... 気ぃつけてなー！」
-
-  **90% 到達時** — 当月コスト上位10名 + `@developers` にメンション
-  > 「ちょっとみんな聞いて！もう90%やで！ @developers 全員で意識してな！特にこの方々：@〇〇 @〇〇 ...」
-
-  **100% 到達時（予算超過）** — `@developers` に緊急通知
-  > 「...予算超えてしまいましたわ。ごめんなさいお母さんも止められへんかった。 @developers みんなで確認してください！」
-
-### INVEST チェック
-- [x] Independent: コスト監視は他の削除フローと独立
-- [x] Negotiable: 閾値（50%、$100、80%）は設定変更可能
-- [x] Valuable: コスト暴走を事前に防げる
-- [x] Estimable: AWS Cost Explorer API + EventBridge Schedulerで見積もり可能
-- [x] Small: 1スプリントで実装可能
-- [x] Testable: モックコストデータで各閾値条件を検証可能
-
----
-
 ## US-005: 21:00 全リソース強制停止
 
-**🎯 デモシナリオ対応**: シナリオ5 — 強制停止
+**🎯 デモシナリオ対応**: シナリオ4 — 強制停止
 
 ```
-As a 開発者（対田仁 生）and チームリーダー（開発志代）,
-I want all remaining resources to be automatically force-stopped at 21:00,
-So that we never have overnight resource costs regardless of who forgot to clean up.
+対象ユーザー: 開発者（対田仁 生）・チームリーダー（開発志代）
+やりたいこと: 残っているリソースを21:00に自動で全停止してほしい
+その理由: 誰かの消し忘れがあっても、夜間コストを絶対に発生させたくないから
 ```
 
 ### 受け入れ基準
@@ -242,12 +194,6 @@ So that we never have overnight resource costs regardless of who forgot to clean
 | シナリオ1: 削除承認 | US-001 | FR-001, FR-002, FR-003, FR-004, FR-005 | 約2分 |
 | シナリオ2: タグ追加 | US-002 | FR-001, FR-002, FR-004 | 約1分 |
 | シナリオ3: 投票削除 | US-003 | FR-006, FR-007, FR-008 | 約3分 |
-| シナリオ5: 強制停止 | US-005 | FR-011 | 約1分 |
+| シナリオ4: 強制停止 | US-005 | FR-011 | 約1分 |
 
 **合計推定デモ時間**: 約7〜8分
-
-### 将来拡張
-
-| デモシナリオ | 対応ストーリー | 関連FR | 備考 |
-|---|---|---|---|
-| シナリオ4: コスト通知 | US-004 | FR-009, FR-010 | TOP10通知にコスト配分タグ設定が前提のため除外 |
