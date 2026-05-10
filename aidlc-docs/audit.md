@@ -96,3 +96,42 @@ This file contains a complete audit trail of all user interactions and AI decisi
 **User Input**: "作成されたものを見て、変更相談とかは可能なんですよね？それであっているなら、お願いします"
 **AI Response**: Plan approved. Post-generation change requests are possible — confirmed to user. Starting Phase 2 (Generation): creating personas.md and stories.md.
 **Context**: User Stories Step 14 (Record Approval). Proceeding to Steps 15-18 (Generation).
+
+---
+
+## Requirements Document — 3点修正
+**Timestamp**: 2026-05-10T09:00:00Z
+**User Input**: "アプリケーション設計に進む前に、以下の3点だけ修正してほしい。1. requirements-document.md FR-011（強制停止）のフロー記述に「AutoCleanup=skip タグのないすべてのリソース」という条件を追加する。現在は「すべてのリソースを強制停止」としか書かれておらず、stories.md US-005 シナリオBの「AutoCleanup=skip タグのないすべてのリソースが停止される」と食い違っている。2. requirements-document.md FR-011 の Acceptance Criteria に「停止完了メッセージはメンションなしで投稿される」を追加する。stories.md US-005 シナリオCで明記されている条件がFR-011側に反映されていない。3. requirements-document.md 5.1 MVP機能リストの「バックアップ機能」の記述を「投票による削除時のバックアップ機能」に修正する。FR-007では「投票による削除の場合、必ずバックアップを取得」と限定しているのに、MVP機能リストでは全削除にバックアップが含まれるように読める。この3点の修正が終わったらアプリケーション設計に進んでほしい。"
+**AI Response**: 3点修正完了。(1) FR-011フロー: 「21:00に`AutoCleanup=skip`タグのないすべてのリソースを強制停止」に更新, (2) FR-011 Acceptance Criteria: 「停止完了メッセージはメンションなしで投稿される」追加, (3) 5.1 MVP機能リスト: 「バックアップ機能」→「投票による削除時のバックアップ機能」に変更。
+**Context**: requirements-document.md品質修正完了。アプリケーション設計フェーズへ移行。
+
+---
+
+## Application Design — 開始
+**Timestamp**: 2026-05-10T09:01:00Z
+**User Input**: (上記修正依頼に続いてアプリケーション設計の実行を指示)
+**AI Response**: Application Designフェーズ開始。requirements-document.md および stories.md を読み込み、設計計画ファイルを作成中。
+**Context**: INCEPTION PHASE — Application Design Stage 開始 (Steps 1-6)
+
+---
+
+## Application Design — 設計質問への回答
+**Timestamp**: 2026-05-10T09:10:00Z
+**User Input**: "回答しましたー"
+**AI Response**: 回答確認済み。Q1:A（単一モノレポ）/ Q2:A（エンティティ別複数テーブル）/ Q3:B（Lambda Function URL）/ Q4:A（Strategy パターン）。矛盾・曖昧さなし。設計成果物を生成。
+**Context**: Application Design Steps 7-10。components.md / component-methods.md / services.md / component-dependency.md / application-design.md を生成完了。
+
+---
+
+## Application Design — 承認プロンプト
+**Timestamp**: 2026-05-10T09:15:00Z
+**AI Response**: 承認プロンプトをユーザーに提示。ユーザーの応答を待機中。
+**Context**: Application Design Step 11-13（承認待ち）
+
+---
+
+## Application Design — 修正依頼（4点）
+**Timestamp**: 2026-05-10T09:30:00Z
+**User Input**: "aidlc-docs/inception/application-design/ の5ファイルに対して、以下の4点を修正してほしい。修正は全ファイル横断で行い、整合性を保つこと。修正1: タイトル誤字修正（application-design.md 2行目のみ）`人をダめにするサービス` → `人をダメにするサービス`。修正2: アプリ名を全ファイルに反映（全5ファイルのH2タイトルを `## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」` + `**Theme**: 人をダメにするサービス` に統一）。修正3: 依存関係マトリクスとパターン4の矛盾解消（ResourceStopperDeleterLambda がオーケストレーターとして ResourceScanService → ResourceOperationService の順に呼び出す形に変更）。修正4: FR-008 バックアップ削除ボタンへの対応を明記（SlackInteractionHandlerLambda・ResourceStopperDeleterLambda 責務追加、ResourceOperationEvent 型に DELETE_BACKUP 追加、sendBackupInfo 備考修正、US-003 行追記）。"
+**AI Response**: 全5ファイル横断で4点修正完了。整合性確認済み。Application Design COMPLETED マークに更新。Units Generation 承認プロンプト提示。
+**Context**: Application Design Step 14（承認記録・ステージ完了）
