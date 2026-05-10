@@ -23,7 +23,7 @@
 - [x] User Stories - COMPLETED (2026-05-10)
 - [x] Workflow Planning - COMPLETED (2026-05-10)
 - [x] Application Design - COMPLETED (2026-05-10)
-- [ ] Units Generation - PENDING
+- [ ] Units Generation - IN PROGRESS
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Not Started
