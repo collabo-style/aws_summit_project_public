@@ -36,6 +36,7 @@
 |---|---|
 | [要件定義](aidlc-docs/inception/requirements/requirements-document.md) | 機能要件・非機能要件・スコープ定義 |
 | [ペルソナ](aidlc-docs/inception/user-stories/personas.md) | ターゲットユーザー像 |
+| [おかんキャラクター設計ガイド](aidlc-docs/inception/user-stories/okan-character-guide.md) | おかんキャラのトーン・口調・呼びかけのルール |
 | [ユーザーストーリー](aidlc-docs/inception/user-stories/stories.md) | ユースケースと受入基準 |
 | [アプリケーション設計（統合版）](aidlc-docs/inception/application-design/application-design.md) | アーキテクチャ全体像 |
 | [コンポーネント詳細](aidlc-docs/inception/application-design/components.md) | 各コンポーネントの責務 |
@@ -59,6 +60,8 @@
 3. **[ユーザーストーリー](aidlc-docs/inception/user-stories/stories.md)** — 具体的なユースケースと価値を確認する
 4. **[アプリケーション設計（統合版）](aidlc-docs/inception/application-design/application-design.md)** — アーキテクチャ全体像を把握する
 5. **[Unit of Work 計画](aidlc-docs/inception/application-design/unit-of-work.md)** — 実装単位への分解と優先順位を確認する
+
+※ おかんキャラクターのトーン設計は okan-character-guide.md にまとめています（補足資料）
 
 ---
 
