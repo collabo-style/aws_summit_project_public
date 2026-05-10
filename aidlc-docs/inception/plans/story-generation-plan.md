@@ -9,32 +9,33 @@
 ## Step-by-Step Execution Checklist
 
 ### Phase 1: コンテキスト分析
-- [ ] 要件文書（requirements-document.md）を読み込み
-- [ ] FR-001〜FR-011 をユーザーストーリー候補にマッピング
-- [ ] 5つのデモシナリオをユーザージャーニーとして整理
-- [ ] ペルソナ候補を識別（開発者、チームリーダー、開発組織管理者、おかん/システム）
+- [x] 要件文書（requirements-document.md）を読み込み
+- [x] FR-001〜FR-011 をユーザーストーリー候補にマッピング
+- [x] 5つのデモシナリオをユーザージャーニーとして整理
+- [x] ペルソナ候補を識別（開発者・チームリーダーに決定 / おかんは文体として扱う）
 
 ### Phase 2: ペルソナ開発
-- [ ] 開発者ペルソナの定義（名前・役割・目標・痛み・行動特性）
-- [ ] チームリーダーペルソナの定義
-- [ ] 開発組織管理者ペルソナの定義
-- [ ] おかん/システムペルソナの定義（システムの擬人化）
+- [x] 開発者ペルソナの定義（田中 健太: 名前・役割・目標・痛み・行動特性）
+- [x] チームリーダーペルソナの定義（佐藤 みなみ）
+- [x] 開発組織管理者ペルソナ — SKIPPED (Q2:C で対象外)
+- [x] おかん/システムペルソナ — SKIPPED (Q8:B でメッセージ文体として扱う)
 
 ### Phase 3: ストーリー開発
-- [ ] Epic 1: リソース管理 (FR-001〜FR-003) のストーリー生成
-- [ ] Epic 2: Slack通知と削除フロー (FR-004〜FR-008) のストーリー生成
-- [ ] Epic 3: コスト監視と通知 (FR-009〜FR-011) のストーリー生成
-- [ ] Epic 4: ユーザー設定と管理 (NFR-006) のストーリー生成
+- [x] US-001: 削除承認 (FR-001〜FR-005対応) を生成
+- [x] US-002: タグ追加 (FR-002, FR-004対応) を生成
+- [x] US-003: 投票削除 (FR-006〜FR-008対応) を生成
+- [x] US-004: コスト増加通知 (FR-009〜FR-010対応) を生成
+- [x] US-005: 強制停止 (FR-011対応) を生成
 
 ### Phase 4: 受け入れ基準の付与
-- [ ] 各ストーリーにINVEST基準準拠の受け入れ基準を追加
-- [ ] デモシナリオ対応ストーリーに「デモ可能」フラグを付与
-- [ ] ストーリーとペルソナのマッピング実施
+- [x] 各ストーリーにGiven-When-Then形式の受け入れ基準を追加
+- [x] デモシナリオ対応ストーリーに「🎯 デモシナリオ対応」フラグを付与
+- [x] ストーリーとペルソナのマッピング実施（personas.md + stories.md 双方）
 
 ### Phase 5: 成果物生成
-- [ ] `aidlc-docs/inception/user-stories/personas.md` を生成
-- [ ] `aidlc-docs/inception/user-stories/stories.md` を生成
-- [ ] ストーリーの完全性を検証（INVEST基準チェック）
+- [x] `aidlc-docs/inception/user-stories/personas.md` を生成
+- [x] `aidlc-docs/inception/user-stories/stories.md` を生成
+- [x] ストーリーの完全性を検証（INVEST基準チェック済み）
 
 ---
 
@@ -55,7 +56,7 @@ A) はい — すべてのSECURITYルールをブロッキング制約として�
 B) いいえ — SECURITYルールをスキップする（PoC・プロトタイプ・実験的プロジェクトに適切）  
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ---
 
@@ -68,7 +69,7 @@ B) 4ペルソナ — 開発者・チームリーダー・開発組織管理者�
 C) 2ペルソナ — 開発者・チームリーダーのみ（おかんはシステム挙動として説明）  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ---
 
@@ -82,7 +83,7 @@ C) ペルソナベース — 各ペルソナの視点から必要な機能をス
 D) ハイブリッド — Epic（機能群）とシナリオ（デモ）の2層構造にする  
 E) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -95,7 +96,7 @@ B) フラットなストーリー — Epicなしで同一粒度のストーリ�
 C) ハッカソン特化 — デモ実演可能なMVPシナリオ中心の最小限ストーリーセット  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ---
 
@@ -108,7 +109,7 @@ B) 箇条書きリスト — シンプルな「〜できること」形式で記
 C) チェックリスト形式 — 確認可能なチェック項目として記述する  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -121,7 +122,7 @@ B) ストーリーから生成 — ストーリーを先に作り、デモシナ
 C) シナリオを受け入れ基準に組み込む — ストーリーの受け入れ基準にデモシナリオを含める  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -134,7 +135,7 @@ B) 完全網羅 — デモシナリオに限らず全機能要件をストーリ
 C) バランス — デモ中心のストーリーを定義しつつ、全体カバレッジも確保する  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -147,7 +148,7 @@ B) 通知スタイルの説明として扱う — おかんはメッセージ文
 C) ユーザー向けペルソナの一部 — おかんの視点でユーザー（開発者）の行動を観察するストーリーにする  
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ---
 
