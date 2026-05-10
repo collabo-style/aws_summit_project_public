@@ -103,7 +103,7 @@ Week 2    [Unit 1] ResourceScannerLambda + NotificationHandlerLambda  ←─並�
 
           ↓ Unit 1 & 2 完了後
 
-Week 3    統合テスト（US-001〜US-005 エンドツーエンド）
+Week 3    統合テスト（US-001 / US-002 / US-003 / US-005 エンドツーエンド）
 ```
 
 ---

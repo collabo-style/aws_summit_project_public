@@ -136,9 +136,10 @@ infra/
 ```
 src/lambdas/resource-scanner/handler.ts
   - EventBridge イベント受信
+  - UserSettingsTable から各ユーザーの定時を取得し、通知タイミング（1時間前・10分前）を判定
   - ResourceScanService 呼び出し（並列スキャン）
   - OwnerDetectionService 呼び出し（所有者特定）
-  - DynamoDB ResourceStateTable への状態保存
+  - DynamoDB ResourceStateTable への状態保存（通知フラグ含む）
 
 src/lambdas/notification-handler/handler.ts
   - EventBridge イベント受信（定時前 / 20:50 トリガー判定）

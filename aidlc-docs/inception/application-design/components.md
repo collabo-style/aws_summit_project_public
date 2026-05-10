@@ -72,7 +72,6 @@ Slack API
 - 強制停止前最終確認通知の送信（20:50、メンションなし）
 - リマインド通知の送信（未反応ユーザーへ日次）
 - バックアップ情報の通知（投票削除後、所有者へ日次）
-- 謝罪メッセージの代理投稿（おかんキャラ）
 
 **スコープ外**:
 - ボタンクリックの受信（SlackInteractionHandlerLambda の責務）
@@ -113,6 +112,7 @@ Slack API
 - `AutoCleanup=skip` タグの追加
 - 投票削除時のバックアップ作成（BackupService 経由）
 - バックアップ完了後のリソース削除
+- 謝罪メッセージの代理投稿（投票削除完了後、おかんキャラ）
 - バックアップの削除（FR-008 AC「バックアップ削除ボタンで完全削除できる」対応）
 - `AutoCleanup=skip` タグのない全リソースの強制停止（21:00）
 - 停止完了後の Slack 通知（NotificationService 経由）
@@ -173,7 +173,6 @@ Slack API
 | `status` | String | PENDING / NOTIFIED / GRACE / VOTING / STOPPED / DELETED |
 | `notificationMessageId` | String | Slack メッセージ TS |
 | `notificationSentAt` | String | ISO 8601 |
-| `gracePeriodEndsAt` | String | ISO 8601（猶予期間終了時刻） |
 | `backupId` | String | バックアップID（投票削除時） |
 | `createdAt` | String | ISO 8601 |
 | `updatedAt` | String | ISO 8601 |

@@ -25,7 +25,7 @@
 
 | コンポーネント | エントリ | トリガー | 主責務 |
 |---|---|---|---|
-| ResourceScannerLambda | `src/lambdas/resource-scanner/handler.ts` | EventBridge（12:00-18:00 毎時） | リソーススキャン・所有者特定・DynamoDB 状態保存 |
+| ResourceScannerLambda | `src/lambdas/resource-scanner/handler.ts` | EventBridge（12:00-18:00 毎時00分） | リソーススキャン・通知タイミング判定・所有者特定・DynamoDB 状態保存 |
 | NotificationHandlerLambda | `src/lambdas/notification-handler/handler.ts` | EventBridge（12:00-18:00 毎時10分 + 20:50） | Slack 通知送信（全パターン） |
 | SlackInteractionHandlerLambda | `src/lambdas/slack-interaction-handler/handler.ts` | Lambda Function URL | Slack ボタン・投票リアクション受信・振り分け |
 | ResourceStopperDeleterLambda | `src/lambdas/resource-stopper-deleter/handler.ts` | Lambda Invoke + EventBridge（21:00） | リソース停止・削除・バックアップ・強制停止 |
@@ -47,9 +47,11 @@ Ec2Scanner / RdsScanner / EbsScanner / LambdaScanner / S3Scanner / EcsScanner / 
 
 ### DynamoDB テーブル（4つ）
 
+> 主な属性のみ記載。全属性の定義は [components.md](components.md) 参照。
+
 | テーブル | PK | 主な属性 |
 |---|---|---|
-| ResourceStateTable | resourceId | resourceType, ownerId, status, notificationMessageId, gracePeriodEndsAt, backupId |
+| ResourceStateTable | resourceId | resourceType, ownerId, status, notificationMessageId, backupId |
 | UserSettingsTable | slackUserId | workEndTime, notificationChannel |
 | VotingStateTable | resourceId | slackMessageId, voteCount, voters, status |
 | GracePeriodTable | resourceId | ownerId, gracePeriodEndsAt, reminderCount |
@@ -79,7 +81,7 @@ Ec2Scanner / RdsScanner / EbsScanner / LambdaScanner / S3Scanner / EcsScanner / 
                               --> NotificationService.sendForceStopComplete()
 
 [Slack API] --(HTTP POST)--> SlackInteractionHandlerLambda (Function URL)
-                                --> [ボタン: 削除/タグ/猶予]
+                                --> [ボタン: 削除/タグ/猶予/バックアップ削除]
                                     --> DynamoDB (write)
                                     --> Lambda.invoke --> ResourceStopperDeleterLambda
                                                           --> BackupService (投票削除のみ)

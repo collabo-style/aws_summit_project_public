@@ -29,22 +29,28 @@ Lambda ハンドラーはイベント受信と振り分けのみを担い、ビ�
 
 ### オーケストレーション
 ```
-ResourceScanService.scanAndFilter()
+ResourceScannerLambda (handler)
   |
-  +-- Promise.all([
-  |     Ec2Scanner.scan(),
-  |     RdsScanner.scan(),
-  |     EbsScanner.scan(),
-  |     LambdaScanner.scan(),
-  |     S3Scanner.scan(),
-  |     EcsScanner.scan(),
-  |     EksScanner.scan(),
-  |     ElastiCacheScanner.scan()
-  |   ])
+  +-- ResourceScanService.scanAndFilter()
+  |     |
+  |     +-- Promise.all([
+  |     |     Ec2Scanner.scan(),
+  |     |     RdsScanner.scan(),
+  |     |     EbsScanner.scan(),
+  |     |     LambdaScanner.scan(),
+  |     |     S3Scanner.scan(),
+  |     |     EcsScanner.scan(),
+  |     |     EksScanner.scan(),
+  |     |     ElastiCacheScanner.scan()
+  |     |   ])
+  |     |
+  |     +-- filter(resource => resource.tags['AutoCleanup'] !== 'skip')
+  |     |
+  |     +-- return ResourceInfo[]
   |
-  +-- filter(resource => resource.tags['AutoCleanup'] !== 'skip')
-  |
-  +-- return ResourceInfo[]
+  +-- ResourceScanService.persistResourceStates(resources)
+        |
+        +-- DynamoDB ResourceStateTable (put/update)
 ```
 
 ### 依存
@@ -117,7 +123,7 @@ OwnerDetectionService.detectOwner(resourceId, resourceType, createdAt)
 | `sendReminder` | 未反応時・日次 | 本人 | |
 | `sendVotingRequest` | 24時間未反応後 | @developers | |
 | `sendApologyMessage` | 投票削除完了後 | なし | おかんキャラ |
-| `sendBackupInfo` | 投票削除完了後 | 本人 | 日次リマインドあり、バックアップ削除ボタン付き |
+| `sendBackupInfo` | 投票削除完了後 | 本人 | 日次リマインドあり、「バックアップを消しといて」ボタン付き |
 | `sendForceStopWarning` | 20:50 | なし | |
 | `sendForceStopComplete` | 21:00 停止完了後 | なし | 停止件数・一覧付き |
 

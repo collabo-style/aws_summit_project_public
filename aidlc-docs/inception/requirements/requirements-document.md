@@ -85,7 +85,7 @@
 
 **設定項目**:
 - 定時時刻: ユーザーごとに設定（デフォルト: 18:00）
-- チェックタイミング: 定時の1時間前、10分前
+- 通知タイミング: 定時の1時間前、10分前（毎時00分のスキャン時に判定）
 - 強制停止時刻: 21:00（すべてのリソースを強制停止）
 
 **スケジューリング設計**:
@@ -202,11 +202,11 @@
 - 本人が反応するまで毎日通知を送信
 - リマインド回数を記録
 - 本人が反応したらリマインド停止
-- バックアップ削除ボタンで完全削除できる
+- 「バックアップを消しといて」ボタンで完全削除できる
 
 ---
 
-> **注記**: FR-009・FR-010 はコスト監視・通知機能として設計されたが、MVP スコープ外に変更。
+> **注記**: FR-009・FR-010 はコスト監視・通知機能として設計されたが、MVP スコープ外に変更。将来拡張として保留。
 
 #### FR-011: 強制停止
 **Priority**: MUST  
@@ -300,7 +300,7 @@
 
 **カスタマイズ可能な設定**:
 - 定時時刻（デフォルト: 18:00）
-- チェックタイミング
+- 通知タイミング
 - 猶予期間のデフォルト値
 - 通知チャンネル
 - 強制停止時刻（デフォルト: 21:00）
@@ -322,25 +322,33 @@
 
 **構成**:
 ```
+【フロー①: スケジュール起動による通知送信】
+
 EventBridge (Scheduler - 12:00-18:00 毎時00分)
   ↓
-Lambda (Resource Scanner)
+Lambda (Resource Scanner)    ← スキャン・通知タイミング判定・DynamoDB 書き込み
   ↓
 DynamoDB (Resource State, User Settings)
 
 EventBridge (Scheduler - 12:00-18:00 毎時10分)
   ↓
-Lambda (Notification Handler)
+Lambda (Notification Handler)  ← DynamoDB から通知フラグを読み取り Slack 通知送信
   ↓
 Slack API
+
+【フロー②: Slack ユーザーインタラクションからの操作実行】
+
+Slack (ボタン押下 / 絵文字リアクション)
+  ↓ (HTTP POST to Lambda Function URL)
+Lambda (Slack Interaction Handler)  ← 署名検証・ボタン/投票の振り分け
   ↓
-Lambda (Slack Interaction Handler)
-  ↓
-Lambda (Resource Stopper/Deleter)
+Lambda (Resource Stopper/Deleter)  ← リソース停止・削除・バックアップ
+
+※ 詳細なアーキテクチャは application-design.md §3 を参照
 ```
 
 **主要コンポーネント**:
-1. Resource Scanner Lambda: リソースをスキャンして検知、CloudTrailから所有者特定
+1. Resource Scanner Lambda: リソースをスキャンして検知、通知タイミング判定、CloudTrailから所有者特定
 2. Notification Handler Lambda: Slack通知を送信
 3. Slack Interaction Handler Lambda: ボタンクリック、投票、タグ追加を処理
 4. Resource Stopper/Deleter Lambda: リソース停止・削除とバックアップ

@@ -17,6 +17,8 @@
 | US-003: 投票削除 | バックアップサービス・インフラ | 投票通知・謝罪通知・リマインド | 投票受信・バックアップ・削除 | Must Demo |
 | US-005: 強制停止 | EventBridge 21:00 ルール・インフラ | 20:50 警告通知 | 強制停止実行・完了報告 | Must Demo |
 
+> **注記**: US-004（コスト監視・予算アラート）は MVP スコープ外のため対象外。将来拡張として保留。
+
 > **全ストーリーが Unit 0 に依存**。Unit 0 の完成がすべてのデモシナリオの前提条件。
 
 ---
@@ -31,7 +33,7 @@
 | 削除確認通知送信 | Unit 1 | NotificationHandlerLambda → NotificationService → Slack（ボタン3種付き） |
 | ボタンクリック受信 | Unit 2 | SlackInteractionHandlerLambda → 署名検証 → 「削除しといて」判定 |
 | リソース停止・削除 | Unit 0 + Unit 2 | ResourceStopperDeleterLambda → ResourceOperationService |
-| 完了通知 | Unit 0 + Unit 2 | NotificationService.sendDeleteComplete() → Slack |
+| 完了通知 | Unit 0 + Unit 2 | NotificationService 経由で完了メッセージを送信 → Slack |
 
 ### 受け入れ基準カバレッジ
 
@@ -53,7 +55,7 @@
 | 削除確認通知送信 | Unit 1 | NotificationHandlerLambda → Slack（「タグつけといて」ボタン付き） |
 | タグ追加ボタン受信 | Unit 2 | SlackInteractionHandlerLambda → 「タグつけといて」判定 |
 | AutoCleanup=skip タグ付与 | Unit 0 + Unit 2 | ResourceStopperDeleterLambda → ResourceOperationService.addTag() |
-| 完了通知 | Unit 0 + Unit 2 | NotificationService.sendTagAdded() → Slack |
+| 完了通知 | Unit 0 + Unit 2 | NotificationService 経由でタグ追加完了メッセージを送信 → Slack |
 | 次回スキャン除外確認 | Unit 0 + Unit 1 | ResourceScanService が AutoCleanup=skip を除外 |
 
 ### 受け入れ基準カバレッジ
