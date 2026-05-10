@@ -7,8 +7,8 @@
 - **Target Event**: AWS Summit Japan 2026 Hackathon
 
 ## Workflow Configuration
-- **Current Phase**: INCEPTION
-- **Current Stage**: Application Design
+- **Current Phase**: INCEPTION → CONSTRUCTION
+- **Current Stage**: Units Generation COMPLETED / Ready for Construction
 - **Execution Mode**: Adaptive
 
 ## Extension Configuration
@@ -23,7 +23,7 @@
 - [x] User Stories - COMPLETED (2026-05-10)
 - [x] Workflow Planning - COMPLETED (2026-05-10)
 - [x] Application Design - COMPLETED (2026-05-10)
-- [ ] Units Generation - IN PROGRESS
+- [x] Units Generation - COMPLETED (2026-05-10)
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Not Started
@@ -43,3 +43,8 @@
 - **Security Extension**: Disabled (PoC/Hackathon context)
 - **Stories Generated**: US-001〜US-005 (5 stories, 1:1 with demo scenarios)
 - **Next Stage**: Workflow Planning
+
+### Units Generation (2026-05-10)
+- **Decision**: Q1:C (基盤 + 機能グループ) × Q2:A (Unit 0 独立先行)
+- **Units**: Unit 0 Foundation / Unit 1 Scan & Notify / Unit 2 Interaction & Op (計3ユニット)
+- **Next Phase**: CONSTRUCTION PHASE

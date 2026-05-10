@@ -1,5 +1,5 @@
 # Components
-## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」
+## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね！？」
 **Theme**: 人をダメにするサービス
 
 **Version**: 1.0  
@@ -65,7 +65,7 @@ Slack API
 ### Component 2: NotificationHandlerLambda
 
 **エントリ**: `src/lambdas/notification-handler/handler.ts`  
-**トリガー**: EventBridge Scheduler（ResourceScannerLambda と同スケジュール / 20:50 強制停止前）
+**トリガー**: EventBridge Scheduler（12:00-18:00 毎時10分 / 20:50 強制停止前）
 
 **責務**:
 - 削除確認通知の送信（本人にメンション付き、ボタン3種）
@@ -145,7 +145,7 @@ Slack API
 | サービス | 役割 |
 |---|---|
 | `ResourceScanService` | スキャナー群を統合し全リソースを並列スキャン |
-| `OwnerDetectionService` | CloudTrail から作成者を特定 |
+| `OwnerDetectionService` | ResourceStateTable キャッシュ優先、未キャッシュ時のみ CloudTrail から作成者を特定 |
 | `NotificationService` | Slack WebClient ラッパー（全通知パターン） |
 | `BackupService` | リソースタイプ別バックアップ作成 |
 | `ResourceOperationService` | リソース停止・削除・タグ操作 |

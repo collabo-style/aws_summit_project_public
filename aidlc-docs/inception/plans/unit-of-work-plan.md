@@ -1,5 +1,5 @@
 # Unit of Work Plan
-## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」
+## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね！？」
 **Theme**: 人をダメにするサービス
 
 **Version**: 1.0  
@@ -23,15 +23,15 @@
 ### Part 1: Planning
 - [x] コンテキスト分析完了（Application Design 参照）
 - [x] ユニット分解計画の質問作成（本ファイル）
-- [ ] ユーザー回答収集完了
-- [ ] 回答分析・曖昧性チェック
-- [ ] ユーザー承認取得
+- [x] ユーザー回答収集完了
+- [x] 回答分析・曖昧性チェック
+- [x] ユーザー承認取得
 
 ### Part 2: Generation
-- [ ] unit-of-work.md 生成
-- [ ] unit-of-work-dependency.md 生成
-- [ ] unit-of-work-story-map.md 生成
-- [ ] aidlc-state.md 完了マーク更新
+- [x] unit-of-work.md 生成
+- [x] unit-of-work-dependency.md 生成
+- [x] unit-of-work-story-map.md 生成
+- [x] aidlc-state.md 完了マーク更新
 
 ---
 
@@ -84,7 +84,7 @@ B) **デモシナリオベース（候補B: 4ユニット）** — US-001〜005 
 C) **基盤 + 機能グループ（候補C: 3ユニット）** — Shared を先に固めてから 2つの機能グループで仕上げる
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ---
 
@@ -95,7 +95,7 @@ A) **独立した先行ユニット（Unit 0）として最初に実装** — �
 B) **最初の機能ユニットに含める** — ユニット数を増やさず、最初のユニット実装時に共通コードも合わせて作る
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 

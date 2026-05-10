@@ -1,5 +1,5 @@
 # Services
-## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」
+## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね！？」
 **Theme**: 人をダメにするサービス
 
 **Version**: 1.0  
@@ -59,7 +59,8 @@ ResourceScanService.scanAndFilter()
 **利用元**: ResourceScannerLambda
 
 ### 責務
-- AWS CloudTrail LookupEvents API でリソース作成イベントを検索
+- ResourceStateTable に ownerId が記録済みの場合はキャッシュとして利用し、CloudTrail を叩かない
+- 未キャッシュ（新規リソース）のみ AWS CloudTrail LookupEvents API でリソース作成イベントを検索
 - IAM ユーザー名 → Slack ユーザー ID の変換（UserSettingsTable 参照）
 - 3ヶ月以上前のリソースは所有者不明として `null` を返す
 
@@ -67,9 +68,13 @@ ResourceScanService.scanAndFilter()
 ```
 OwnerDetectionService.detectOwner(resourceId, resourceType, createdAt)
   |
+  +-- DynamoDB ResourceStateTable.getItem(resourceId)  ← キャッシュ確認
+  |     |
+  |     +-- [ownerId が記録済み] → return cached ownerId  ← CloudTrail を叩かない
+  |
   +-- [3ヶ月以上前?] → return null
   |
-  +-- CloudTrail.lookupEvents(resourceId)
+  +-- CloudTrail.lookupEvents(resourceId)  ← 新規リソースのみ
   |     |
   |     +-- [イベント見つからない] → return null
   |
@@ -90,7 +95,7 @@ OwnerDetectionService.detectOwner(resourceId, resourceType, createdAt)
 
 ### 依存
 - `@aws-sdk/client-cloudtrail`
-- `src/shared/dynamodb/` （UserSettingsTable への読み取り）
+- `src/shared/dynamodb/` （ResourceStateTable への読み取り＋キャッシュ確認、UserSettingsTable への読み取り）
 
 ---
 

@@ -1,5 +1,5 @@
 # Component Dependency
-## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」
+## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね！？」
 **Theme**: 人をダメにするサービス
 
 **Version**: 1.0  
@@ -32,19 +32,20 @@
 ```
 EventBridge Scheduler
   |
-  +--[毎時 12:00-18:00]--> ResourceScannerLambda
+  +--[毎時 12:00-18:00 00分]--> ResourceScannerLambda
   |                           |
   |                           +--> ResourceScanService
   |                           |       +--> Ec2Scanner / RdsScanner / ... (並列)
   |                           |       +--> AWS SDK (各リソース API)
   |                           |
   |                           +--> OwnerDetectionService
-  |                           |       +--> CloudTrail API
+  |                           |       +--> DynamoDB ResourceStateTable (read / キャッシュ確認)
+  |                           |       +--> CloudTrail API (未キャッシュ時のみ)
   |                           |       +--> DynamoDB UserSettingsTable (read)
   |                           |
   |                           +--> DynamoDB ResourceStateTable (write)
   |
-  +--[同スケジュール]-------> NotificationHandlerLambda
+  +--[毎時 12:00-18:00 10分]--> NotificationHandlerLambda
                               |
                               +--> DynamoDB ResourceStateTable (read)
                               +--> NotificationService

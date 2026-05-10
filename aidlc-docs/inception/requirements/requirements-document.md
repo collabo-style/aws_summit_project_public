@@ -89,7 +89,8 @@
 - 強制停止時刻: 21:00（すべてのリソースを強制停止）
 
 **スケジューリング設計**:
-- EventBridgeで12:00-18:00の毎時00分にLambdaを起動
+- EventBridgeで12:00-18:00の毎時00分にResourceScannerLambdaを起動
+- EventBridgeで12:00-18:00の毎時10分にNotificationHandlerLambdaを起動（DynamoDB書き込み競合防止）
 - DynamoDBから該当時刻のユーザーを抽出
 - 該当ユーザーのリソースのみチェック
 - これにより、ユーザーの定時外に通知が送られることを防ぐ
@@ -326,6 +327,8 @@ EventBridge (Scheduler - 12:00-18:00 毎時00分)
 Lambda (Resource Scanner)
   ↓
 DynamoDB (Resource State, User Settings)
+
+EventBridge (Scheduler - 12:00-18:00 毎時10分)
   ↓
 Lambda (Notification Handler)
   ↓
@@ -342,7 +345,7 @@ Lambda (Resource Stopper/Deleter)
 3. Slack Interaction Handler Lambda: ボタンクリック、投票、タグ追加を処理
 4. Resource Stopper/Deleter Lambda: リソース停止・削除とバックアップ
 5. DynamoDB: リソース状態、ユーザー設定、猶予期間、投票状況を管理
-6. EventBridge: スケジュール実行（12:00-18:00 毎時00分）
+6. EventBridge: スケジュール実行（ResourceScanner: 毎時00分 / NotificationHandler: 毎時10分）
 
 ---
 
@@ -478,8 +481,9 @@ Lambda (Resource Stopper/Deleter)
 **Impact**: High  
 **Probability**: Medium  
 **Mitigation**: 
+- CloudTrail LookupEvents: ResourceStateTable による ownerId キャッシュで既存リソースの CloudTrail 呼び出しを回避（新規リソースのみ CloudTrail を叩く）
 - バッチ処理でAPI呼び出しを最適化
-- Exponential Backoffでリトライ
+- Exponential Backoffでリトライ（詳細は Functional Design で定義）
 - 必要に応じてAPI呼び出し頻度を調整
 
 ### 9.2 リスク: 誤削除

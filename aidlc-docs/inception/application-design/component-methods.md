@@ -1,5 +1,5 @@
 # Component Methods
-## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね!?」
+## AWS Resource Auto-Cleanup Service「お母さん代わりにdeleteしておくからね！？」
 **Theme**: 人をダメにするサービス
 
 **Version**: 1.0  
@@ -126,7 +126,8 @@ class ResourceScanService {
 
 ```typescript
 class OwnerDetectionService {
-  // CloudTrail の CreateEvent からリソース作成者の IAM ユーザー名を取得する
+  // ResourceStateTable キャッシュを確認し、ownerId が記録済みならそれを返す（CloudTrail 呼び出しなし）
+  // 未キャッシュ（新規リソース）のみ CloudTrail の CreateEvent を叩き IAM ユーザー名を取得する
   // 3ヶ月以上前のイベントは null を返す
   async detectOwner(
     resourceId: string,
